@@ -298,7 +298,7 @@
    "id": "ecores_full",
    "category": "fps",
    "name": "Intel E-cores: full speed",
-   "description": "On Intel 12th gen and newer (P-cores + E-cores), Windows keeps the small E-cores slow to save power, so game threads that land there run slower and cause stutters. This makes the E-cores ramp up like the P-cores. Shows as 'Not on your PC' on CPUs without this setting.",
+   "description": "On Intel 12th gen and newer (P-cores + E-cores), Windows keeps the small E-cores slow to save power, so game threads that land there run slower and cause stutters. This makes the E-cores ramp up like the P-cores. Does nothing on AMD or older Intel CPUs, so leave it off there.",
    "risk": "tradeoff",
    "needs": null,
    "actions": [
@@ -876,24 +876,6 @@
    ]
   },
   {
-   "id": "game_av_exclusions",
-   "category": "games",
-   "name": "Defender: don't scan game folders",
-   "description": "Microsoft Defender stops scanning the Steam, Epic Games and Riot Games install folders, which removes stutters when games load maps, shaders and textures. Only folders that exist on your PC are added. Downloaded games are still scanned when they arrive; anything else saved in those folders isn't.",
-   "risk": "tradeoff",
-   "needs": null,
-   "actions": [
-    {
-     "type": "defender_exclusion",
-     "paths": [
-      "%ProgramFiles%\\Epic Games",
-      "%ProgramFiles(x86)%\\Steam\\steamapps\\common",
-      "%SystemDrive%\\Riot Games"
-     ]
-    }
-   ]
-  },
-  {
    "id": "wifi_max_perf",
    "category": "network",
    "name": "Wi-Fi: maximum performance",
@@ -1461,36 +1443,6 @@
      "path": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
      "name": "RunAsPPL",
      "kind": "dword",
-     "value": 2
-    }
-   ]
-  },
-  {
-   "id": "defender_network_protection",
-   "category": "security",
-   "name": "Block dangerous websites in every app",
-   "description": "Defender blocks connections to known scam, phishing and malware sites from any app (Discord links, game launchers, other browsers), not just Edge. Shows as 'Not on your PC' if another antivirus is in charge.",
-   "risk": "safe",
-   "needs": null,
-   "actions": [
-    {
-     "type": "mppref",
-     "name": "EnableNetworkProtection",
-     "value": 1
-    }
-   ]
-  },
-  {
-   "id": "defender_cloud_high",
-   "category": "security",
-   "name": "Defender: stronger cloud protection",
-   "description": "Defender is stricter when it checks new, unknown files with Microsoft's cloud, catching fresh malware (like fake cheats and 'free Robux' tools) that isn't in its list yet. Rarely, it may block a little-known program you trust; you can allow it in Windows Security.",
-   "risk": "safe",
-   "needs": null,
-   "actions": [
-    {
-     "type": "mppref",
-     "name": "CloudBlockLevel",
      "value": 2
     }
    ]
@@ -2291,6 +2243,6 @@
    ]
   }
  ],
- "version": 319,
- "published": "2026-11-13"
+ "version": 320,
+ "published": "2026-11-26"
 }
