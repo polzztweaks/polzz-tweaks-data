@@ -423,8 +423,8 @@
   {
    "id": "core_parking_off",
    "category": "input",
-   "name": "Turn off CPU core parking",
-   "description": "Windows puts unused CPU cores to sleep (parks them) and has to wake them when a game suddenly needs more threads, which causes small delays and stutters. This keeps every core awake and ready, P-cores and E-cores. Uses a bit more power at idle.",
+   "name": "Turn off P-core parking",
+   "description": "Windows puts unused CPU cores to sleep (parks them) and has to wake them when a game suddenly needs more threads, which causes small delays and stutters. This keeps all your main (performance) cores awake and ready. Uses a bit more power at idle. Shows as 'Not on your PC' if Windows locks this setting.",
    "risk": "tradeoff",
    "needs": null,
    "actions": [
@@ -433,7 +433,17 @@
      "subgroup": "54533251-82be-4824-96c1-47b60b740d00",
      "setting": "0cc5b647-c1df-4637-891a-dec35c318583",
      "value": 100
-    },
+    }
+   ]
+  },
+  {
+   "id": "ecore_parking_off",
+   "category": "input",
+   "name": "Turn off E-core parking",
+   "description": "Same as P-core parking, for the small efficiency cores on Intel 12th gen and newer: they stay awake, so game and Discord threads that land on them start instantly. Does nothing on AMD or older Intel CPUs. Uses a bit more power at idle.",
+   "risk": "tradeoff",
+   "needs": null,
+   "actions": [
     {
      "type": "powercfg_hidden",
      "subgroup": "54533251-82be-4824-96c1-47b60b740d00",
@@ -2283,6 +2293,6 @@
    ]
   }
  ],
- "version": 321,
+ "version": 322,
  "published": "2026-12-06"
 }
