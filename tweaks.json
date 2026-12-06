@@ -403,6 +403,46 @@
    ]
   },
   {
+   "id": "foreground_boost",
+   "category": "input",
+   "name": "Give the game window more CPU time",
+   "description": "Windows gives the app you're using (your game) longer and more frequent turns on the CPU than background apps, so input and frames are handled with less waiting. Uses Windows' own 'programs' scheduling mode, just tuned harder for the active window.",
+   "risk": "safe",
+   "needs": null,
+   "actions": [
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+     "name": "Win32PrioritySeparation",
+     "kind": "dword",
+     "value": 38
+    }
+   ]
+  },
+  {
+   "id": "core_parking_off",
+   "category": "input",
+   "name": "Turn off CPU core parking",
+   "description": "Windows puts unused CPU cores to sleep (parks them) and has to wake them when a game suddenly needs more threads, which causes small delays and stutters. This keeps every core awake and ready, P-cores and E-cores. Uses a bit more power at idle.",
+   "risk": "tradeoff",
+   "needs": null,
+   "actions": [
+    {
+     "type": "powercfg_hidden",
+     "subgroup": "54533251-82be-4824-96c1-47b60b740d00",
+     "setting": "0cc5b647-c1df-4637-891a-dec35c318583",
+     "value": 100
+    },
+    {
+     "type": "powercfg_hidden",
+     "subgroup": "54533251-82be-4824-96c1-47b60b740d00",
+     "setting": "0cc5b647-c1df-4637-891a-dec35c318584",
+     "value": 100
+    }
+   ]
+  },
+  {
    "id": "mouse_accel_off",
    "category": "mousekb",
    "name": "Turn off mouse acceleration",
@@ -2243,6 +2283,6 @@
    ]
   }
  ],
- "version": 320,
- "published": "2026-11-26"
+ "version": 321,
+ "published": "2026-12-06"
 }
