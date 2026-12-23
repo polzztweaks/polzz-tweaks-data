@@ -5,6 +5,10 @@
    "name": "FPS & GPU"
   },
   {
+   "id": "nvidia",
+   "name": "NVIDIA"
+  },
+  {
    "id": "input",
    "name": "Input & delay"
   },
@@ -313,6 +317,36 @@
      "subgroup": "54533251-82be-4824-96c1-47b60b740d00",
      "setting": "893dee8e-2bef-41e0-89c6-b55d0929964d",
      "value": 100
+    }
+   ]
+  },
+  {
+   "id": "nv_max_power",
+   "category": "nvidia",
+   "name": "GPU: prefer maximum performance",
+   "description": "Your NVIDIA card stays at full clock speed while a game is running instead of slowing down between frames, which removes small FPS dips and frame-time spikes. Same as 'Power management mode' in NVIDIA Control Panel. Uses more power while gaming; the desktop still idles normally.",
+   "risk": "tradeoff",
+   "needs": null,
+   "actions": [
+    {
+     "type": "nvdrs",
+     "setting": 274197361,
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "nv_low_latency",
+   "category": "nvidia",
+   "name": "GPU: low latency mode",
+   "description": "The CPU prepares only 1 frame ahead of your graphics card instead of up to 3, so your clicks show on screen sooner in games without NVIDIA Reflex. Games with Reflex (Fortnite, Apex, Valorant, CS2) use Reflex instead: turn Reflex on in their settings. Same as 'Low Latency Mode: On' in NVIDIA Control Panel.",
+   "risk": "safe",
+   "needs": null,
+   "actions": [
+    {
+     "type": "nvdrs",
+     "setting": 8102046,
+     "value": 1
     }
    ]
   },
@@ -1297,6 +1331,21 @@
      "name": "AutoDownload",
      "kind": "dword",
      "value": 2
+    }
+   ]
+  },
+  {
+   "id": "ndu_off",
+   "category": "system",
+   "name": "Turn off network usage monitor",
+   "description": "Stops the Windows driver that counts how much data each app uses. On some PCs it slowly leaks memory the longer the PC stays on. Settings > Network will no longer show data usage per app.",
+   "risk": "tradeoff",
+   "needs": "reboot",
+   "actions": [
+    {
+     "type": "service",
+     "name": "Ndu",
+     "start": "disabled"
     }
    ]
   },
@@ -2293,6 +2342,6 @@
    ]
   }
  ],
- "version": 323,
- "published": "2026-12-06"
+ "version": 325,
+ "published": "2026-12-23"
 }
