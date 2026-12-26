@@ -1153,6 +1153,124 @@
    ]
   },
   {
+   "id": "fortnite_net_priority",
+   "category": "network",
+   "name": "Fortnite: top network priority",
+   "description": "Windows tags Fortnite's game traffic as top priority (the same tag voice calls use). Your Wi-Fi and most routers then send it ahead of downloads, streams and updates on your network, so ping stays steady when someone else is using the internet. Changes nothing when your network isn't busy.",
+   "risk": "safe",
+   "needs": "reboot",
+   "actions": [
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Version",
+     "kind": "sz",
+     "value": "1.0",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Application Name",
+     "kind": "sz",
+     "value": "FortniteClient-Win64-Shipping.exe",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Protocol",
+     "kind": "sz",
+     "value": "*",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Local Port",
+     "kind": "sz",
+     "value": "*",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Local IP",
+     "kind": "sz",
+     "value": "*",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Local IP Prefix Length",
+     "kind": "sz",
+     "value": "*",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Remote Port",
+     "kind": "sz",
+     "value": "*",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Remote IP",
+     "kind": "sz",
+     "value": "*",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Remote IP Prefix Length",
+     "kind": "sz",
+     "value": "*",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "DSCP Value",
+     "kind": "sz",
+     "value": "46",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite",
+     "name": "Throttle Rate",
+     "kind": "sz",
+     "value": "-1",
+     "own_key": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Polzz Fortnite"
+    },
+    {
+     "type": "reg",
+     "hive": "HKLM",
+     "path": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\QoS",
+     "name": "Do not use NLA",
+     "kind": "sz",
+     "value": "1",
+     "own_key": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\QoS"
+    }
+   ]
+  },
+  {
    "id": "no_update_reboot",
    "category": "system",
    "name": "No surprise restarts from Windows Update",
@@ -2342,6 +2460,6 @@
    ]
   }
  ],
- "version": 325,
- "published": "2026-12-23"
+ "version": 326,
+ "published": "2026-12-26"
 }
