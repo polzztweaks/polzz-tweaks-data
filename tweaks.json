@@ -1307,24 +1307,6 @@
    ]
   },
   {
-   "id": "transparency_off",
-   "category": "system",
-   "name": "Turn off transparency effects",
-   "description": "Turns off the see-through blur on the taskbar, Start and windows. Saves a little GPU time on weaker PCs.",
-   "risk": "safe",
-   "needs": null,
-   "actions": [
-    {
-     "type": "reg",
-     "hive": "HKCU",
-     "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
-     "name": "EnableTransparency",
-     "kind": "dword",
-     "value": 0
-    }
-   ]
-  },
-  {
    "id": "animations_off",
    "category": "system",
    "name": "Turn off window animations",
@@ -1413,24 +1395,6 @@
      "name": "ExcludeWUDriversInQualityUpdate",
      "kind": "dword",
      "value": 1
-    }
-   ]
-  },
-  {
-   "id": "fast_shutdown",
-   "category": "system",
-   "name": "Faster shutdown",
-   "description": "Windows waits 2 seconds instead of 5 for background services to close when you shut down or restart.",
-   "risk": "tradeoff",
-   "needs": "reboot",
-   "actions": [
-    {
-     "type": "reg",
-     "hive": "HKLM",
-     "path": "SYSTEM\\CurrentControlSet\\Control",
-     "name": "WaitToKillServiceTimeout",
-     "kind": "sz",
-     "value": "2000"
     }
    ]
   },
@@ -1770,21 +1734,6 @@
      "name": "FolderType",
      "kind": "sz",
      "value": "NotSpecified"
-    }
-   ]
-  },
-  {
-   "id": "sysmain_off",
-   "category": "debloat",
-   "name": "Turn off SysMain (Superfetch)",
-   "description": "SysMain preloads apps it expects you to open, which causes disk and memory churn mid-game. On a hard drive, app launches get a little slower.",
-   "risk": "tradeoff",
-   "needs": null,
-   "actions": [
-    {
-     "type": "service",
-     "name": "SysMain",
-     "start": "disabled"
     }
    ]
   },
@@ -2460,6 +2409,6 @@
    ]
   }
  ],
- "version": 326,
+ "version": 327,
  "published": "2026-12-26"
 }
